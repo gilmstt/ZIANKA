@@ -161,6 +161,10 @@ class Schedule extends CI_Controller
 
    public function ajax_add_schedule()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request() && !empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
          $data['ID_PACIENTE'] = $this->input->post("ID_PACIENTE");
          $data['ID_MEDICO'] = $this->input->post("ID_USUARIO");
@@ -197,6 +201,10 @@ class Schedule extends CI_Controller
 
    public function ajax_disable_schedule()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $ID_CITA = $this->input->post('ID_CITA');
          $AFFECTED_ROWS = $this->mschedule->disable_schedule_on_db($ID_CITA);
