@@ -101,6 +101,10 @@ class Patient extends CI_Controller
 
     public function ajax_add_patient()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
 
             $ID_PATIENT = $this->mpatient->add_new_patient_on_db();
@@ -156,6 +160,10 @@ class Patient extends CI_Controller
 
     public function ajax_edit_patient()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $Antecedentes = array(
                 'ID_PACIENTE' => trim($this->input->post('RG_ID_PATIENT')),
@@ -300,6 +308,10 @@ class Patient extends CI_Controller
 
     function ajax_disable_patient()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $ID_PATIENT = $this->input->post('ID_PATIENT');
             $AFFECTED_ROWS = $this->mpatient->disable_patient_on_db($ID_PATIENT);
@@ -327,6 +339,10 @@ class Patient extends CI_Controller
 
     public function ajax_delete_file_by_id()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request() && !empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
             $ID_PACIENTE = $this->input->post('ID_PACIENTE');
             $ID_DOCUMENTO = $this->input->post('ID_DOCUMENTO');
@@ -348,6 +364,10 @@ class Patient extends CI_Controller
 
     public function ajax_subir_archivo()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
 
             $ID_PACIENTE = $_POST['ID_PACIENTE'];
