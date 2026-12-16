@@ -10,10 +10,25 @@ class Mlogin extends CI_Model {
         try {
             $this->db->select("*");
             $this->db->from("usuario");
-            $this->db->where("USERNAME_USUARIO", $data['USR_USUARIO'])->where("PASSWD_USUARIO", $data['PSWD_USUARIO']);
+            if (!is_string($data['USR_USUARIO']) || !is_string($data['PSWD_USUARIO']) ||
+                strlen($data['PSWD_USUARIO']) > 72 || strpos($data['PSWD_USUARIO'], "\0") !== false) {
+                return array();
+            }
+            $this->db->where("USERNAME_USUARIO", $data['USR_USUARIO']);
             $this->db->where("VIGENCIA_USUARIO", VIGENTE);
             $query = $this->db->get();
-            return $query->result_array();
+            if (!$query) {
+                return array();
+            }
+            $rows = $query->result_array();
+            if (count($rows) !== 1 ||
+                !is_string($rows[0]['PASSWD_USUARIO']) ||
+                password_get_info($rows[0]['PASSWD_USUARIO'])['algoName'] !== 'bcrypt' ||
+                !password_verify($data['PSWD_USUARIO'], $rows[0]['PASSWD_USUARIO'])) {
+                return array();
+            }
+            unset($rows[0]['PASSWD_USUARIO']);
+            return $rows;
         } catch (Exception $e) {
             log_message("error", "Authentication query failed");
             return array();
