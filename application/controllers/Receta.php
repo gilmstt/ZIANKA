@@ -40,6 +40,10 @@ class Receta extends CI_Controller {
     /*      Guarda los ID correspondientes en la sesion para relacionar tablas
      */
     public function ajax_guardar_ids_sesion() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $ids = array(
                 "url" => $this->input->post("LAST_URL"),
@@ -69,6 +73,10 @@ class Receta extends CI_Controller {
      */
 
     public function ajax_guardar_indicacion() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
 
             /*  Busca el medicamento en la base de datos,
@@ -89,6 +97,10 @@ class Receta extends CI_Controller {
      */
 
     public function ajax_borrar_indicacion() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $id = $this->input->post("id");
             sesionEliminarIndicacion($id);
@@ -100,6 +112,10 @@ class Receta extends CI_Controller {
      */
 
     public function ajax_guardar_receta() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
 
             /*  Primero guardamos la receta     */
