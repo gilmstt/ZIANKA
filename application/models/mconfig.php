@@ -100,7 +100,7 @@ class Mconfig extends CI_Model {
     //Usuarios
     function get_all_valid_users() {
         try {
-            $this->db->select("*");
+            $this->db->select("u.ID_USUARIO, u.ID_ROL, u.NOMBRE_USUARIO, u.APELLIDO_USUARIO, u.USERNAME_USUARIO, u.ULTIMO_LOGIN_USUARIO, u.VIGENCIA_USUARIO, r.NOMBRE_ROL");
             $this->db->from("usuario as u");
             $this->db->join('rol as r','u.id_rol= r.id_rol');
             $this->db->where('VIGENCIA_USUARIO', VIGENTE);
@@ -141,7 +141,7 @@ class Mconfig extends CI_Model {
     }
     function get_user_by_id($ID_USUARIO) {
         try {
-            $this->db->select("*");
+            $this->db->select("ID_USUARIO, ID_ROL, NOMBRE_USUARIO, APELLIDO_USUARIO, USERNAME_USUARIO");
             $this->db->from('usuario');
             $this->db->where('ID_USUARIO', $ID_USUARIO);
             $query = $this->db->get();
