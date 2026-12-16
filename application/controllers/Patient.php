@@ -20,6 +20,12 @@ class Patient extends CI_Controller
             redirect('login/salir');
             exit;
         }
+        if (!defined('ADMINISTRADOR') || !defined('RECEPCION') || !defined('MEDICO') ||
+            !in_array((string) $this->session->userdata('CAREYES_ID_ROL'),
+                [(string) ADMINISTRADOR, (string) RECEPCION, (string) MEDICO], true)) {
+            show_error('Acceso no autorizado.', 403);
+            exit;
+        }
 
 
         $this->load->model('mpatient');
