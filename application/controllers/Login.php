@@ -26,7 +26,13 @@ class Login extends CI_Controller {
                 $data['USR_USUARIO'] = $this->input->post('USR_USUARIO');
                 $data['PSWD_USUARIO'] = $this->input->post('PSWD_USUARIO');
                 $result = $this->mlogin->login($data);
-                if (count($result)):
+                if (is_array($result) && count($result) === 1):
+                    if (session_status() !== PHP_SESSION_ACTIVE ||
+                        !session_regenerate_id(true)) {
+                        log_message('error', 'Authentication session regeneration failed');
+                        echo '<b>No fue posible iniciar sesión.</b>';
+                        return;
+                    }
 
                     $datosSesion = array(
                         'CAREYES_ID_USUARIO' => $result[0]["ID_USUARIO"],
