@@ -27,6 +27,17 @@ $zianka_https = getenv('ZIANKA_PUBLIC_HTTPS') === '1' ||
 $config['base_url'] = $zianka_https ? 'https' : 'http';
 $config['base_url'] .= "://".$_SERVER['HTTP_HOST'];
 $config['base_url'] .= str_replace(basename($_SERVER['SCRIPT_NAME']),"",$_SERVER['SCRIPT_NAME']);
+if (getenv('ZIANKA_PUBLIC_HTTPS') === '1') {
+    $publicHost = getenv('ZIANKA_PUBLIC_HOST');
+    if (!is_string($publicHost) ||
+        !preg_match('/\\A[a-z0-9]+(?:[.-][a-z0-9]+)+\\z/D', $publicHost) ||
+        strcasecmp($_SERVER['HTTP_HOST'] ?? '', $publicHost) !== 0) {
+        http_response_code(400);
+        exit('Solicitud no válida.');
+    }
+    $config['base_url'] = 'https://' . $publicHost . '/';
+}
+
 
 /*
 |--------------------------------------------------------------------------
