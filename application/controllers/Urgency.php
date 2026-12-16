@@ -67,6 +67,12 @@ class Urgency extends CI_Controller
             show_error('Método no permitido.', 405);
             return;
         }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $this->Murgency->update_urgency();
       } else {
@@ -77,6 +83,12 @@ class Urgency extends CI_Controller
    {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
       if ($this->input->is_ajax_request()) {
@@ -111,6 +123,12 @@ class Urgency extends CI_Controller
             show_error('Método no permitido.', 405);
             return;
         }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $edit= $this->Murgency->edit_desc_tarifa();
          if ($edit == "bien") {
@@ -132,6 +150,12 @@ class Urgency extends CI_Controller
             show_error('Método no permitido.', 405);
             return;
         }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $this->Murgency->edit_tot_pag();
       }else{
@@ -142,6 +166,12 @@ class Urgency extends CI_Controller
    {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
       if ($this->input->is_ajax_request()) {
@@ -180,6 +210,12 @@ class Urgency extends CI_Controller
             show_error('Método no permitido.', 405);
             return;
         }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $id_ficha = $this->Murgency->insert_relProcedimiento();
          echo $id_ficha;
@@ -192,6 +228,12 @@ class Urgency extends CI_Controller
    {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
       if ($this->input->is_ajax_request()) {
@@ -207,6 +249,12 @@ class Urgency extends CI_Controller
             show_error('Método no permitido.', 405);
             return;
         }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $id_ficha = $this->Murgency->insert_relProducto();
          echo $id_ficha;
@@ -218,6 +266,12 @@ class Urgency extends CI_Controller
    {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
       if ($this->input->is_ajax_request())
@@ -258,6 +312,12 @@ class Urgency extends CI_Controller
             show_error('Método no permitido.', 405);
             return;
         }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $this->Murgency->add_urgency();
       } else {
@@ -286,6 +346,12 @@ class Urgency extends CI_Controller
             show_error('Método no permitido.', 405);
             return;
         }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
       if ($this->input->is_ajax_request() && !empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
          $ID_URGENCIA = $this->input->post('ID_URGENCIA');
          $ID_DOCUMENTO = $this->input->post('ID_DOCUMENTO');
@@ -308,6 +374,12 @@ class Urgency extends CI_Controller
    {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
       if ($this->input->is_ajax_request()) {
@@ -426,6 +498,12 @@ class Urgency extends CI_Controller
             show_error('Método no permitido.', 405);
             return;
         }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
 
          $ficha = $this->input->post('ficha');
@@ -442,6 +520,12 @@ class Urgency extends CI_Controller
    public function ajax_update_cantidad_producto() {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
       if ($this->input->is_ajax_request()) {
