@@ -21,6 +21,14 @@ class Login extends CI_Controller {
     }
 
     public function ajax_validate_user() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
+        if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
         if ($this->input->is_ajax_request()):
             if (!empty($this->input->post('USR_USUARIO')) && !empty($this->input->post('PSWD_USUARIO'))):
                 $data['USR_USUARIO'] = $this->input->post('USR_USUARIO');
