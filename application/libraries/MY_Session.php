@@ -71,7 +71,9 @@ class MY_Session
                 'samesite' => $params['samesite']
             ));
 		}
-		session_destroy();
+		if (session_status() === PHP_SESSION_ACTIVE) {
+            session_destroy();
+        }
 	}
 
 	function sess_create()
@@ -214,8 +216,13 @@ class MY_Session
 	                $expiry_time = $_SESSION['_sess:last-activation'] + $sess_expiration;
 	                if (time() >= $expiry_time)
 	                {
-	                    $this->destroy();
-	                    return true;
+	                    $_SESSION = array();
+                        if (!$this->regenerate_id()) {
+                            show_error('No fue posible renovar la sesión.', 503);
+                            exit;
+                        }
+                        $_SESSION['_sess:last-activation'] = time();
+                        return true;
 	                }
 	            }
 	            $_SESSION['_sess:last-activation'] = time();
