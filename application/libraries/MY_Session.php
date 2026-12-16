@@ -50,33 +50,7 @@ class MY_Session
     */
 	function regenerate_id()
 	{
-		// copy old session data, including its id
-		$old_session_id = session_id();
-		$old_session_data = isset($_SESSION) ? $_SESSION : array();
-
-		// regenerate session id and store it
-		session_regenerate_id();
-		$new_session_id = session_id();
-
-		// switch to the old session and destroy its storage
-		if (session_id($old_session_id))
-        {
-            session_destroy();
-        }
-
-		// switch back to the new session id and send the cookie
-
-        if ($new_session_id)
-        {
-            session_id($new_session_id);
-            session_start();
-
-            // restore the old session data into the new session
-            $_SESSION = $old_session_data;
-        }
-
-		// end the current session and store session data.
-		session_write_close();
+		return session_status() === PHP_SESSION_ACTIVE && session_regenerate_id(true);
 	}
 
 	/**
@@ -87,7 +61,15 @@ class MY_Session
 		$_SESSION = array();
 		if ( isset( $_COOKIE[session_name()] ) )
 		{
-			setcookie(session_name(), '', time()-42000, '/');
+			$params = session_get_cookie_params();
+            setcookie(session_name(), '', array(
+                'expires' => time() - 42000,
+                'path' => $params['path'],
+                'domain' => $params['domain'],
+                'secure' => $params['secure'],
+                'httponly' => $params['httponly'],
+                'samesite' => $params['samesite']
+            ));
 		}
 		session_destroy();
 	}
@@ -167,10 +149,19 @@ class MY_Session
 			session_name(config_item('sess_name'));
 		}
 
-		if (session_id()=='')
-		{
-			session_start();
-		}
+		if (session_status() !== PHP_SESSION_ACTIVE)
+        {
+            ini_set('session.use_strict_mode', '1');
+            ini_set('session.use_only_cookies', '1');
+            $params = session_get_cookie_params();
+            $params['httponly'] = true;
+            $params['samesite'] = 'Lax';
+            session_set_cookie_params($params);
+            if (!session_start()) {
+                show_error('No fue posible iniciar la sesión.', 503);
+                exit;
+            }
+        }
 
 		// check if session id needs regeneration
 		if ( $this->_session_id_expired() )
