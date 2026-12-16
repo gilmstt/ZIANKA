@@ -165,6 +165,12 @@ class Schedule extends CI_Controller
             show_error('Método no permitido.', 405);
             return;
         }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
       if ($this->input->is_ajax_request() && !empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
          $data['ID_PACIENTE'] = $this->input->post("ID_PACIENTE");
          $data['ID_MEDICO'] = $this->input->post("ID_USUARIO");
@@ -203,6 +209,12 @@ class Schedule extends CI_Controller
    {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
       if ($this->input->is_ajax_request()) {
