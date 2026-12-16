@@ -28,7 +28,8 @@ $(document).ready(function () {
             type: 'POST',
             data: {
                 USR_USUARIO: $('#RG_USERNAME_USUARIO').val(),
-                PSWD_USUARIO: $('#RG_PASSWD_USUARIO').val()
+                PSWD_USUARIO: $('#RG_PASSWD_USUARIO').val(),
+                login_csrf: $('#login_csrf').val()
             },
             error: function () {
                 $('#messages').text('No fue posible iniciar sesión. Intente más tarde.');
