@@ -17,6 +17,11 @@ class Inventary extends CI_Controller
    public function __construct()
    {
       parent::__construct();
+      if (empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
+          redirect('login/salir');
+          exit;
+      }
+
 
       $this->load->model('minventary');
       $this->load->helper('functions');
