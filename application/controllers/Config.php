@@ -118,7 +118,13 @@ class Config extends CI_Controller {
                 // $data['EMAIL_USUARIO'] = $this->input->post("RG_EMAIL_USUARIO");
                 $data['ID_ROL'] = $this->input->post("RG_ID_AUTORIDAD");
                 $data['USERNAME_USUARIO'] = $this->input->post("RG_USERNAME_USUARIO");
-                $data['PASSWD_USUARIO'] = $this->input->post("RG_PASSWD_USUARIO");
+                $password = $this->input->post("RG_PASSWD_USUARIO");
+                if (!is_string($password) || $password === '' ||
+                    strlen($password) > 72 || strpos($password, "\0") !== false) {
+                    echo -1;
+                    return;
+                }
+                $data['PASSWD_USUARIO'] = password_hash($password, PASSWORD_BCRYPT);
                 $data['VIGENCIA_USUARIO'] = 1;
                 $ID_USER = $this->mconfig->add_new_user_on_db($data);
                 if ($ID_USER > NULO) {
@@ -181,7 +187,15 @@ class Config extends CI_Controller {
                 // $data['EMAIL_USUARIO'] = $this->input->post("RG_EMAIL_USUARIO");
                 $data['ID_ROL'] = $this->input->post("RG_ID_AUTORIDAD");
                 $data['USERNAME_USUARIO'] = $this->input->post("RG_USERNAME_USUARIO");
-                $data['PASSWD_USUARIO'] = $this->input->post("RG_PASSWD_USUARIO");
+                $password = $this->input->post("RG_PASSWD_USUARIO");
+                if ($password !== null && $password !== '') {
+                    if (!is_string($password) || strlen($password) > 72 ||
+                        strpos($password, "\0") !== false) {
+                        echo -1;
+                        return;
+                    }
+                    $data['PASSWD_USUARIO'] = password_hash($password, PASSWORD_BCRYPT);
+                }
 
                 $id_usuario = $this->input->post("RG_ID_USUARIO");
                 $ID_USER = $this->mconfig->edit_user_on_db($data, $id_usuario);
