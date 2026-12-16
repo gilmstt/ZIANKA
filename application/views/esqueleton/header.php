@@ -8,6 +8,15 @@
         var raiz_url = '<?php echo base_url() ?>';
     </script>
     <meta charset="utf-8">
+    <?php
+    $clinical_csrf = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+    if (!is_string($clinical_csrf) || strlen($clinical_csrf) !== 64) {
+        $clinical_csrf = bin2hex(random_bytes(32));
+        $this->session->set_userdata('ZIANKA_CLINICAL_CSRF', $clinical_csrf);
+    }
+    ?>
+    <meta name="zianka-clinical-csrf" content="<?php echo htmlspecialchars($clinical_csrf, ENT_QUOTES, 'UTF-8'); ?>">
+
     <?php if ($this->session->userdata('ZIANKA_ADMIN_CSRF')): ?>
     <meta name="zianka-admin-csrf" content="<?php echo htmlspecialchars($this->session->userdata('ZIANKA_ADMIN_CSRF'), ENT_QUOTES, 'UTF-8'); ?>">
     <?php endif; ?>
