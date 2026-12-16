@@ -38,7 +38,45 @@ class MY_Session
 		log_message('debug', "MY_Session Class Initialized");
         get_instance()->load->config('session', FALSE, TRUE);
 		$this->_sess_run();
+        $this->_validate_careyes_identity();
 	}
+
+    private function _validate_careyes_identity()
+    {
+        if (!isset($_SESSION['CAREYES_ID_USUARIO'])) {
+            return;
+        }
+
+        $id = $_SESSION['CAREYES_ID_USUARIO'];
+        $role = $_SESSION['CAREYES_ID_ROL'] ?? null;
+        $valid = false;
+
+        try {
+            if ((is_int($id) || is_string($id)) &&
+                (is_int($role) || is_string($role)) &&
+                ctype_digit((string) $id) && (int) $id > 0 &&
+                ctype_digit((string) $role) && (int) $role > 0) {
+                $ci = get_instance();
+                $query = $ci->db->select('usuario.ID_USUARIO')
+                    ->from('usuario')
+                    ->join('rol', 'rol.ID_ROL = usuario.ID_ROL')
+                    ->where('usuario.ID_USUARIO', $id)
+                    ->where('usuario.ID_ROL', $role)
+                    ->where('usuario.VIGENCIA_USUARIO', VIGENTE)
+                    ->where('rol.VIGENCIA_ROL', VIGENTE)
+                    ->get();
+                $valid = $query && $query->num_rows() === 1;
+            }
+        } catch (Throwable $e) {
+            log_message('error', 'Session identity validation failed');
+        }
+
+        if (!$valid) {
+            $this->destroy();
+            show_error('La sesión ya no está autorizada.', 403);
+            exit;
+        }
+    }
 
     function data()
     {
