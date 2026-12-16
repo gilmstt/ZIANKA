@@ -230,6 +230,7 @@ $(document).ready(function () {
             $.ajax({
                 url: raiz_url + 'config/ajax_add_tarifa',
                 type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                 data: $(this).serialize(),
                 success: function(data){
                     if (data > 0) {                      
@@ -259,6 +260,7 @@ $(document).ready(function () {
             $.ajax({
                 url: raiz_url + 'config/ajax_edit_tarifa',
                 type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                 data: $(this).serialize(),
                 success: function(data){
                     console.log(data);
@@ -306,6 +308,7 @@ $(document).ready(function () {
                     $.ajax({
                         url: raiz_url + "config/ajax_delete_tarifa",
                         type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                         data: {ID_TARIFA: ID_TARIFA},
                     })
                     .done(function (data) {
@@ -342,6 +345,7 @@ $(document).ready(function () {
             $.ajax({
                 url: raiz_url + 'config/ajax_add_membresia',
                 type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                 data: $(this).serialize(),
                 success: function(data){
                     if (data > 0) {                      
@@ -371,6 +375,7 @@ $(document).ready(function () {
             $.ajax({
                 url: raiz_url + 'config/ajax_edit_membresia',
                 type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                 data: $(this).serialize(),
                 success: function(data){
                     console.log(data);
@@ -414,6 +419,7 @@ $(document).ready(function () {
                     $.ajax({
                         url: raiz_url + "config/ajax_delete_membresia",
                         type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                         data: {ID_MEMBRESIA: ID_MEMBRESIA},
                     })
                     .done(function (data) {
@@ -450,6 +456,7 @@ $(document).ready(function () {
             $.ajax({
                 url: raiz_url + 'config/ajax_add_perfil',
                 type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                 data: $(this).serialize(),
                 success: function(data){
                     if (data > 0) {                      
@@ -479,6 +486,7 @@ $(document).ready(function () {
             $.ajax({
                 url: raiz_url + 'config/ajax_edit_perfil',
                 type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                 data: $(this).serialize(),
                 success: function(data){
                     console.log(data);
@@ -522,6 +530,7 @@ $(document).ready(function () {
                     $.ajax({
                         url: raiz_url + "config/ajax_delete_perfil",
                         type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                         data: {ID_PERFIL: ID_PERFIL},
                     })
                     .done(function (data) {
@@ -561,6 +570,7 @@ $(document).ready(function () {
             $.ajax({
                 url: raiz_url + "config/ajax_add_user",
                 type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                 data: $(this).serialize(),
                 success: function (data) {
 
@@ -606,6 +616,7 @@ $(document).ready(function () {
                     $.ajax({
                         url: raiz_url + "config/ajax_disable_user",
                         type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                         data: 'ID_USUARIO=' + ID_USUARIO,
                     })
                     .done(function (data) {
@@ -655,6 +666,7 @@ $(document).ready(function () {
             $.ajax({
                 url: raiz_url + "config/ajax_edit_user",
                 type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                 data: $(this).serialize(),
                 success: function (data) {
 
@@ -690,6 +702,7 @@ $(document).ready(function () {
             $.ajax({
                 url: raiz_url + 'config/ajax_add_house',
                 type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                 data: $(this).serialize(),
                 success: function(data){
                     if (data > 0) {                      
@@ -719,6 +732,7 @@ $(document).ready(function () {
             $.ajax({
                 url: raiz_url + 'config/ajax_edit_house',
                 type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                 data: $(this).serialize(),
                 success: function(data){
                     //console.log(data);
@@ -770,6 +784,7 @@ $(document).ready(function () {
                     $.ajax({
                         url: raiz_url + "config/ajax_delete_house",
                         type: 'POST',
+                headers: {'X-Zianka-CSRF': $('meta[name="zianka-admin-csrf"]').attr('content')},
                         data: {ID_CASA: ID_CASA},
                     })
                     .done(function (data) {
