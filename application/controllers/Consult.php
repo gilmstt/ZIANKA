@@ -609,6 +609,16 @@ class Consult extends CI_Controller
     }
     public function ajax_delete_consult()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
+        $expected = $this->session->userdata('ZIANKA_CLINICAL_CSRF');
+        $provided = $_SERVER['HTTP_X_ZIANKA_CLINICAL_CSRF'] ?? '';
+        if (!is_string($expected) || !hash_equals($expected, $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $ID_CONSULTA = $this->input->post('id_consulta');
 
