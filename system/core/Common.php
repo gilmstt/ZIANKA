@@ -478,7 +478,8 @@ if ( ! function_exists('_exception_handler'))
 
 		// Should we display the error? We'll get the current error_reporting
 		// level and add its bits with the severity bits to find out.
-		if (($severity & error_reporting()) == $severity)
+		if (filter_var(ini_get('display_errors'), FILTER_VALIDATE_BOOLEAN)
+			&& ($severity & error_reporting()) == $severity)
 		{
 			$_error->show_php_error($severity, $message, $filepath, $line);
 		}
