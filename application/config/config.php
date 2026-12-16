@@ -36,6 +36,17 @@ if (getenv('ZIANKA_PUBLIC_HTTPS') === '1') {
         exit('Solicitud no válida.');
     }
     $config['base_url'] = 'https://' . $publicHost . '/';
+    // Defense in depth for browser requests, including legacy GET actions.
+    $fetchSite = strtolower($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '');
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? '');
+    $unsafe = !in_array($method, array('GET', 'HEAD', 'OPTIONS'), true);
+    if (($unsafe && $fetchSite === 'cross-site') ||
+        ($unsafe && $origin !== '' && strcasecmp($origin, 'https://' . $publicHost) !== 0)) {
+        http_response_code(403);
+        exit('Solicitud no autorizada.');
+    }
+
 }
 
 
