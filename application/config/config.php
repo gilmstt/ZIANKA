@@ -21,7 +21,10 @@ if ( function_exists( 'date_default_timezone_set' ) ) {
 | environments.
 |
 */
-$config['base_url'] = ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == "on") ? "https" : "http");
+// Set only by the trusted deployment environment, never by a request header.
+$zianka_https = getenv('ZIANKA_PUBLIC_HTTPS') === '1' ||
+    (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on');
+$config['base_url'] = $zianka_https ? 'https' : 'http';
 $config['base_url'] .= "://".$_SERVER['HTTP_HOST'];
 $config['base_url'] .= str_replace(basename($_SERVER['SCRIPT_NAME']),"",$_SERVER['SCRIPT_NAME']);
 
@@ -397,8 +400,8 @@ $config['sess_time_to_update']	= 300;
 $config['cookie_prefix']	= '';
 $config['cookie_domain']	= '';
 $config['cookie_path']		= '/';
-$config['cookie_secure']	= FALSE;
-$config['cookie_httponly'] 	= FALSE;
+$config['cookie_secure']	= $zianka_https;
+$config['cookie_httponly'] 	= TRUE;
 
 /*
 |--------------------------------------------------------------------------
