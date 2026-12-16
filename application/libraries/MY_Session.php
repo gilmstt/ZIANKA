@@ -155,6 +155,7 @@ class MY_Session
             ini_set('session.use_only_cookies', '1');
             $params = session_get_cookie_params();
             $params['httponly'] = true;
+            $params['secure'] = $params['secure'] || (bool) config_item('cookie_secure');
             $params['samesite'] = 'Lax';
             session_set_cookie_params($params);
             if (!session_start()) {
