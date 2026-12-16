@@ -8,6 +8,9 @@
         var raiz_url = '<?php echo base_url() ?>';
     </script>
     <meta charset="utf-8">
+    <?php if ($this->session->userdata('ZIANKA_ADMIN_CSRF')): ?>
+    <meta name="zianka-admin-csrf" content="<?php echo htmlspecialchars($this->session->userdata('ZIANKA_ADMIN_CSRF'), ENT_QUOTES, 'UTF-8'); ?>">
+    <?php endif; ?>
     <meta content="utf-8" http-equiv="encoding">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="conten-type" content="text/html; charset=UTF-8" />
