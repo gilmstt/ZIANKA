@@ -11,6 +11,11 @@ class Report extends CI_Controller {
             redirect('login/salir');
             exit;
         }
+        if (!defined('ADMINISTRADOR') ||
+            (string) $this->session->userdata('CAREYES_ID_ROL') !== (string) ADMINISTRADOR) {
+            show_error('Acceso no autorizado.', 403);
+            exit;
+        }
 
 
         $this->load->helper('functions');
