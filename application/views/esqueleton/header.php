@@ -141,9 +141,7 @@
                                     <?php if ($this->session->userdata('CAREYES_ID_ROL') == ADMINISTRADOR) { ?>
                                         <li <?= $classRep ?>> <a href="<?= base_url(); ?>report/consultas"><i class="fas fa-file-invoice"></i> Reportes</a></li>
                                     <?php } ?>
-                                    <?php if ($this->session->userdata('VET_ROL_ID') == ADMINISTRADOR || $this->session->userdata('CAREYES_ID_ROL') == MEDICO) { ?>
-                                        <li <?= $classVent ?>> <a href="<?= base_url(); ?>ventas/index"><i class="fa fa-dollar-sign"></i> Venta</a></li>
-                                    <?php } ?>
+                                    <?php // Sales MVP hidden until operational acceptance. ?>
                                     <?php if ($this->session->userdata('CAREYES_ID_ROL') == ADMINISTRADOR || $this->session->userdata('CAREYES_ID_ROL') == MEDICO || $this->session->userdata('CAREYES_ID_ROL') == RECEPCION) { ?>
                                         <li <?= $classCon ?>> <a href="<?= base_url(); ?>consult/index"><i class="fa fa-stethoscope"></i> Consultas</a></li>
                                         <!--<li <?= $classUrg ?>> <a href="<?= base_url(); ?>urgency/index"><i class="fa fa-hospital-symbol"></i> Urgencias</a></li>-->

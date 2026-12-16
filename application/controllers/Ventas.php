@@ -1,7 +1,4 @@
 <?php
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Methods: GET, POST, DELETE, PUT, OPTIONS");
-header("Access-Control-Allow-Headers: X-API-KEY, Origin, X-Requested-With, Content-Type, Accept, Access-Control-Request-Method, Authorization");
 defined('BASEPATH') or exit('No direct script access allowed');
 
 class Ventas extends CI_Controller
@@ -21,6 +18,9 @@ class Ventas extends CI_Controller
    public function __construct()
    {
       parent::__construct();
+      // MVP: unavailable until operational and security acceptance.
+      show_404();
+      exit;
       $this->load->helper('api');
       $this->load->helper('general');
       $this->load->helper('currency');
