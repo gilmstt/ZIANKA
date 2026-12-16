@@ -120,7 +120,8 @@
 					<img src="<?php echo base_url();?>assets/img/logo2.png" alt="IMG">
 				</div>
 
-				<form class="login100-form validate-form" id="LOGIN_FORM">
+				<form class="login100-form validate-form" id="LOGIN_FORM" method="post">
+                    <input type="hidden" id="login_csrf" name="login_csrf" value="<?php echo htmlspecialchars($login_csrf, ENT_QUOTES, 'UTF-8'); ?>">
 					<span class="login100-form-title">
 						IRIDEZCENCE
 					</span>
