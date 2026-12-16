@@ -8,6 +8,18 @@ class Config extends CI_Controller {
     public function __construct() {
         parent::__construct();
 
+        // Enforce the same administrator-only rule as the navigation menu.
+        if (empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
+            redirect('login/salir');
+            exit;
+        }
+        if (!defined('ADMINISTRADOR') ||
+            (string) $this->session->userdata('CAREYES_ID_ROL') !== (string) ADMINISTRADOR) {
+            show_error('Acceso no autorizado.', 403);
+            exit;
+        }
+
+
         $this->load->model('mconfig');
         $this->load->helper('general');
     }
