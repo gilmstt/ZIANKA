@@ -80,7 +80,7 @@
                                         <div class="col-md-6 text-left">
                                             <div class="form-group">
                                                 <label for="RG_PASSWD_USUARIO" class="control-label text-left"  >Contraseña</label>
-                                                <input type="text" name="RG_PASSWD_USUARIO" id="RG_PASSWD_USUARIO" class="form-control" required placeholder="cotraseña">
+                                                <input type="password" name="RG_PASSWD_USUARIO" id="RG_PASSWD_USUARIO" class="form-control" autocomplete="new-password" required placeholder="cotraseña">
                                                 <div class="help-block with-errors"></div>
                                             </div>
                                         </div>
