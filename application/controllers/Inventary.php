@@ -75,6 +75,10 @@ class Inventary extends CI_Controller
 
    public function ajax_add_product()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
 
          $data['NOMBRE_PRODUCTO'] = trim($this->input->post("RG_NOMBRE_PRODUCTO"));
@@ -132,6 +136,10 @@ class Inventary extends CI_Controller
 
    public function ajax_edit_product()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $data['ID_PRODUCTO'] = trim($this->input->post("RG_ID_PRODUCT"));
          $data['NOMBRE_PRODUCTO'] = trim($this->input->post("RG_NOMBRE_PRODUCT"));
@@ -159,6 +167,10 @@ class Inventary extends CI_Controller
 
    public function ajax_disable_product()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $ID_PRODUCT = $this->input->post('ID_PRODUCT');
          $AFFECTED_ROWS = $this->minventary->disable_product_on_db($ID_PRODUCT);
@@ -198,6 +210,10 @@ class Inventary extends CI_Controller
 
    public function ajax_add_procedure()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
 
          $data['descripcion_procedimiento'] = trim($this->input->post("RG_DESCRIPCION_PROCEDIMIENTO"));
@@ -239,6 +255,10 @@ class Inventary extends CI_Controller
 
    public function ajax_edit_procedure()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $data['id_procedimiento'] = trim($this->input->post("RG_ID_PROCEDURE"));
          $data['descripcion_procedimiento'] = trim($this->input->post("RG_DESCRIPCION_PROCEDURE"));
@@ -256,6 +276,10 @@ class Inventary extends CI_Controller
 
    public function ajax_disable_procedure()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $ID_PROC = $this->input->post('ID_PROC');
          $AFFECTED_ROWS = $this->minventary->disable_procedure_on_db($ID_PROC);
@@ -295,6 +319,10 @@ class Inventary extends CI_Controller
 
    public function ajax_add_treatment()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
 
          $data['nombre_tipo_consulta'] = trim($this->input->post("RG_NOMBRE_TRATAMIENTO"));
@@ -356,6 +384,10 @@ class Inventary extends CI_Controller
    }
    public function ajax_edit_treatment()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $ID_TREATMENT = intval($this->input->post('RG_ID_TREATMENT'));
          $NOMBRE_TRATAMIENTO = trim($this->input->post('RG_NOMBRE_TRATAMIENTO'));
@@ -376,6 +408,10 @@ class Inventary extends CI_Controller
    }
    public function ajax_disable_treatment()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $ID_TREATMENT = $this->input->post('id_tipo_consulta');
          $AFFECTED_ROWS = $this->minventary->disable_treatment_on_db($ID_TREATMENT);
@@ -473,6 +509,10 @@ class Inventary extends CI_Controller
 
    public function ajax_add_supplier()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
 
          $data['NOMBRE_PROVEEDOR'] = trim($this->input->post("RG_NOMBRE_PROVEEDOR"));
@@ -516,6 +556,10 @@ class Inventary extends CI_Controller
 
    public function ajax_edit_supplier()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $ID_PROVEEDOR = trim($this->input->post("RG_ID_PROVEEDOR"));
          $data['NOMBRE_PROVEEDOR'] = trim($this->input->post("RG_NOMBRE_PROVEEDOR"));
@@ -538,6 +582,10 @@ class Inventary extends CI_Controller
 
    public function ajax_disable_supplier()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $ID_PROVEEDOR = $this->input->post('ID_PROVEEDOR');
          $AFFECTED_ROWS = $this->minventary->disable_supplier_on_db($ID_PROVEEDOR);
@@ -610,6 +658,10 @@ class Inventary extends CI_Controller
 
    public function ajax_add_compra()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $ROW_PRODUCTO = $this->minventary->get_product_temp_by_id_on_db($this->input->post("RG_ID_PRODUCTO_O"));
          $ID_PRODUCTO = $this->input->post("RG_ID_PRODUCTO_O");
@@ -637,6 +689,10 @@ class Inventary extends CI_Controller
 
    public function ajax_delete_product_compra()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $ID_PRODUCT = $this->input->post("ID_PRODUCTO");
          $AFFECTED_ROWS = $this->minventary->delete_product_buy_compra_by_id($ID_PRODUCT);
@@ -648,6 +704,10 @@ class Inventary extends CI_Controller
 
    public function ajax_delete_compra_temp()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $AFFECTED_ROWS = $this->minventary->delete_compra_temp();
          echo $AFFECTED_ROWS;
@@ -658,6 +718,10 @@ class Inventary extends CI_Controller
 
    public function ajax_cancel_buy()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $AFFECTED_ROWS = $this->minventary->cancel_buy();
          if ($AFFECTED_ROWS > 0) {
@@ -679,6 +743,10 @@ class Inventary extends CI_Controller
 
    public function ajax_add_new_compra()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          //Guardar compra
          $data['FECHA_COMPRA'] = convierte_fecha_valida_db($this->input->post('RG_FECHA_ORDEN'));
@@ -833,6 +901,10 @@ class Inventary extends CI_Controller
    }
    public function ajax_add_usage()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
 
          $date = date("Y-m-d");
