@@ -20,6 +20,11 @@ class Config extends CI_Controller {
         }
 
 
+        $token = $this->session->userdata('ZIANKA_ADMIN_CSRF');
+        if (!is_string($token) || strlen($token) !== 64) {
+            $token = bin2hex(random_bytes(32));
+            $this->session->set_userdata('ZIANKA_ADMIN_CSRF', $token);
+        }
         $this->load->model('mconfig');
         $this->load->helper('general');
     }
@@ -115,6 +120,11 @@ class Config extends CI_Controller {
             show_error('Método no permitido.', 405);
             return;
         }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $data['NOMBRE_USUARIO'] = $this->input->post("RG_NOMBRE_USUARIO");
@@ -148,6 +158,11 @@ class Config extends CI_Controller {
     function ajax_disable_user() {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
         if ($this->input->is_ajax_request()) {
@@ -188,6 +203,11 @@ class Config extends CI_Controller {
     public function ajax_edit_user() {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
         if ($this->input->is_ajax_request()) {
@@ -243,6 +263,11 @@ class Config extends CI_Controller {
             show_error('Método no permitido.', 405);
             return;
         }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $tarifa = $this->input->post("RG_NOMBRE_TARIFA");
@@ -275,6 +300,11 @@ class Config extends CI_Controller {
             show_error('Método no permitido.', 405);
             return;
         }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $id_tarifa = $this->input->post("RG_ID_TARIFA");
@@ -302,6 +332,11 @@ class Config extends CI_Controller {
             show_error('Método no permitido.', 405);
             return;
         }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $ID_TARIFA = $this->input->post('ID_TARIFA');
             $AFFECTED_ROWS = $this->mconfig->delete_tarifa_on_db($ID_TARIFA);
@@ -315,6 +350,11 @@ class Config extends CI_Controller {
     public function ajax_add_membresia() {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
         if ($this->input->is_ajax_request()) {
@@ -344,6 +384,11 @@ class Config extends CI_Controller {
     public function ajax_edit_membresia() {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
         if ($this->input->is_ajax_request()) {
@@ -378,6 +423,11 @@ class Config extends CI_Controller {
             show_error('Método no permitido.', 405);
             return;
         }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $ID_MEMBRESIA = $this->input->post('ID_MEMBRESIA');
             $AFFECTED_ROWS = $this->mconfig->delete_membresia_on_db($ID_MEMBRESIA);
@@ -391,6 +441,11 @@ class Config extends CI_Controller {
     public function ajax_add_perfil() {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
         if ($this->input->is_ajax_request()) {
@@ -420,6 +475,11 @@ class Config extends CI_Controller {
     public function ajax_edit_perfil() {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
         if ($this->input->is_ajax_request()) {
@@ -454,6 +514,11 @@ class Config extends CI_Controller {
             show_error('Método no permitido.', 405);
             return;
         }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $ID_PERFIL = $this->input->post('ID_PERFIL');
             $AFFECTED_ROWS = $this->mconfig->delete_perfil_on_db($ID_PERFIL);
@@ -466,6 +531,11 @@ class Config extends CI_Controller {
     public function ajax_add_house() {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
         if ($this->input->is_ajax_request()) {
@@ -498,6 +568,11 @@ class Config extends CI_Controller {
             show_error('Método no permitido.', 405);
             return;
         }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $id_casa = $this->input->post("RG_ID_CASA");
@@ -520,6 +595,11 @@ class Config extends CI_Controller {
     function ajax_delete_house() {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
             show_error('Método no permitido.', 405);
+            return;
+        }
+        $provided = $_SERVER['HTTP_X_ZIANKA_CSRF'] ?? '';
+        if (!hash_equals($this->session->userdata('ZIANKA_ADMIN_CSRF'), $provided)) {
+            show_error('Solicitud no autorizada.', 403);
             return;
         }
         if ($this->input->is_ajax_request()) {
