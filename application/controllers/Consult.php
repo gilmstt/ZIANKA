@@ -84,6 +84,10 @@ class Consult extends CI_Controller
 
     public function ajax_nueva_consulta()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $this->mconsult->nueva_consulta();
         } else {
@@ -101,6 +105,10 @@ class Consult extends CI_Controller
 
     public function change_tarifa()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
 
             $ficha = $this->input->post('ficha');
@@ -116,6 +124,10 @@ class Consult extends CI_Controller
 
     public function ajax_get_consulta_by_id()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $Consult = $this->mconsult->get_consult_by_id();
             echo json_encode($Consult);
@@ -154,6 +166,10 @@ class Consult extends CI_Controller
 
     public function ajax_edit_desc_tarifa()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $edit = $this->mconsult->edit_desc_tarifa();
             if ($edit == "bien") {
@@ -172,6 +188,10 @@ class Consult extends CI_Controller
 
     public function ajax_close_consult()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
 
             if ($this->mconsult->close_consult()) {
@@ -235,6 +255,10 @@ class Consult extends CI_Controller
 
     public function ajax_temp_procedimiento()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $this->mconsult->tempProcedimiento();
         } else {
@@ -254,6 +278,10 @@ class Consult extends CI_Controller
 
     public function ajax_delete_temProcedimiento()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $this->mconsult->delete_temProcedimiento();
         } else {
@@ -274,6 +302,10 @@ class Consult extends CI_Controller
 
     public function ajax_temp_producto()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $this->mconsult->tempProducto();
         } else {
@@ -293,6 +325,10 @@ class Consult extends CI_Controller
 
     public function ajax_delete_temProducto()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $this->mconsult->delete_temProducto();
         } else {
@@ -323,6 +359,10 @@ class Consult extends CI_Controller
 
     public function ajax_insert_relProcedimiento()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $id_ficha = $this->mconsult->insert_relProcedimiento();
             echo $id_ficha;
@@ -333,6 +373,10 @@ class Consult extends CI_Controller
 
     public function ajax_delete_relProcedimiento()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $this->mconsult->delete_relProcedimiento();
         } else {
@@ -342,6 +386,10 @@ class Consult extends CI_Controller
 
     public function ajax_insert_relProducto()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $id_ficha = $this->mconsult->insert_relProducto();
             echo $id_ficha;
@@ -352,6 +400,10 @@ class Consult extends CI_Controller
 
     public function ajax_delete_relProducto()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $this->mconsult->delete_relProducto();
         } else {
@@ -362,6 +414,10 @@ class Consult extends CI_Controller
     // MODAL FICHA DIAGNOSTICO
     public function ajax_update_consulta()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $this->mconsult->update_consulta();
         } else {
@@ -386,6 +442,10 @@ class Consult extends CI_Controller
 
     public function ajax_delete_file_by_id()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request() && !empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
             $ID_CONSULTA = $this->input->post('ID_CONSULTA');
             $ID_DOCUMENTO = $this->input->post('ID_DOCUMENTO');
@@ -407,6 +467,10 @@ class Consult extends CI_Controller
 
     public function ajax_subir_archivo()
     {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
 
             $ID_CONSULTA = $_POST['ID_CONSULTA'];
