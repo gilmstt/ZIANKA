@@ -28,6 +28,18 @@
     <!-- Jquery + plugins -->
     <link href="<?php echo base_url(); ?>assets/plugins/jquery/jquery-ui-theme.css" rel="stylesheet" />
     <script src="<?php echo base_url(); ?>assets/plugins/jquery/jquery1.9.js"></script>
+    <script>
+        jQuery.ajaxPrefilter(function (options, originalOptions, xhr) {
+            var target = document.createElement('a');
+            target.href = options.url;
+            if (target.protocol === window.location.protocol &&
+                target.host === window.location.host &&
+                String(options.type || '').toUpperCase() === 'POST') {
+                xhr.setRequestHeader('X-Zianka-Clinical-CSRF',
+                    jQuery('meta[name="zianka-clinical-csrf"]').attr('content'));
+            }
+        });
+    </script>
     <script src="<?php echo base_url(); ?>assets/plugins/jquery/jquery-ui.js"></script>
     <link href="<?php echo base_url(); ?>assets/plugins/jquery/jquery.toast.min.css" rel='stylesheet'>
     <script src="<?php echo base_url(); ?>assets/plugins/jquery/jquery.toast.min.js"></script>
