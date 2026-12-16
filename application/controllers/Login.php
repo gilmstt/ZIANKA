@@ -14,7 +14,12 @@ class Login extends CI_Controller {
     public function register() {
         if (empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
             // echo "alo";
-            $this->load->view('Login/v_register');
+            $token = $this->session->userdata('ZIANKA_LOGIN_CSRF');
+            if (!is_string($token) || strlen($token) !== 64) {
+                $token = bin2hex(random_bytes(32));
+                $this->session->set_userdata('ZIANKA_LOGIN_CSRF', $token);
+            }
+            $this->load->view('Login/v_register', array('login_csrf' => $token));
         } else {
             redirect('inicio/index');
         }
@@ -26,6 +31,13 @@ class Login extends CI_Controller {
             return;
         }
         if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') {
+            show_error('Solicitud no autorizada.', 403);
+            return;
+        }
+        $expected = $this->session->userdata('ZIANKA_LOGIN_CSRF');
+        $provided = $this->input->post('login_csrf');
+        if (!is_string($expected) || !is_string($provided) ||
+            !hash_equals($expected, $provided)) {
             show_error('Solicitud no autorizada.', 403);
             return;
         }
@@ -49,6 +61,7 @@ class Login extends CI_Controller {
                     );
 
                     //var_dump($result);
+                    $this->session->unset_userdata('ZIANKA_LOGIN_CSRF');
                     $this->session->set_userdata($datosSesion);
                     $this->mlogin->update_last_login($result[0]["ID_USUARIO"]);
                     echo 'Ok';
