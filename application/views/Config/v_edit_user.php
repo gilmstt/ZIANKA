@@ -79,7 +79,7 @@
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label for="RG_PASSWD_USUARIO" class="control-label text-left"  >Contraseña</label>
-                                                <input type="text" name="RG_PASSWD_USUARIO" id="RG_PASSWD_USUARIO" class="form-control" required placeholder="password" value="<?= $ROW_DATA_USUARIO[0]['PASSWD_USUARIO'] ?>">
+                                                <input type="password" name="RG_PASSWD_USUARIO" id="RG_PASSWD_USUARIO" class="form-control" autocomplete="new-password" placeholder="Dejar vacía para conservar la contraseña">
                                                 <div class="help-block with-errors"></div>
                                             </div>
                                         </div>
