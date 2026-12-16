@@ -11,10 +11,12 @@ class Mlogin extends CI_Model {
             $this->db->select("*");
             $this->db->from("usuario");
             $this->db->where("USERNAME_USUARIO", $data['USR_USUARIO'])->where("PASSWD_USUARIO", $data['PSWD_USUARIO']);
+            $this->db->where("VIGENCIA_USUARIO", VIGENTE);
             $query = $this->db->get();
             return $query->result_array();
         } catch (Exception $e) {
-            return $e->getMessage();
+            log_message("error", "Authentication query failed");
+            return array();
         }
     }
 
