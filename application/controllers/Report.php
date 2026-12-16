@@ -7,6 +7,11 @@ class Report extends CI_Controller {
 
     public function __construct() {
         parent::__construct();
+        if (empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
+            redirect('login/salir');
+            exit;
+        }
+
 
         $this->load->helper('functions');
         $this->load->helper('currency');
