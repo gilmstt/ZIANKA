@@ -63,6 +63,10 @@ class Urgency extends CI_Controller
    }
    public function ajax_update_urgency()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $this->Murgency->update_urgency();
       } else {
@@ -71,6 +75,10 @@ class Urgency extends CI_Controller
    }
    public function ajax_delete_urgency()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
           $ID_URGENCIA = $this->input->post('id_urgencia');
           $ROW_ITEMS = $this->Mconsult->get_producto_by_urgency_id($ID_URGENCIA);
@@ -99,6 +107,10 @@ class Urgency extends CI_Controller
       } 
    }
    public function ajax_edit_desc_tarifa(){
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $edit= $this->Murgency->edit_desc_tarifa();
          if ($edit == "bien") {
@@ -116,6 +128,10 @@ class Urgency extends CI_Controller
    }
    public function ajax_edit_total_pagado()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $this->Murgency->edit_tot_pag();
       }else{
@@ -124,6 +140,10 @@ class Urgency extends CI_Controller
    }
    public function ajax_close_urgency()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          if($this->Murgency->close_urgencia()){
             echo "success";
@@ -156,6 +176,10 @@ class Urgency extends CI_Controller
    }
    public function ajax_insert_relProcedimiento()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $id_ficha = $this->Murgency->insert_relProcedimiento();
          echo $id_ficha;
@@ -166,6 +190,10 @@ class Urgency extends CI_Controller
    }
    public function ajax_delete_relProcedimiento()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $this->Murgency->delete_relProcedimiento();
 
@@ -175,6 +203,10 @@ class Urgency extends CI_Controller
    }
    public function ajax_insert_relProducto()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $id_ficha = $this->Murgency->insert_relProducto();
          echo $id_ficha;
@@ -184,6 +216,10 @@ class Urgency extends CI_Controller
    }
    public function ajax_delete_relProducto()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request())
       {
          $this->Murgency->delete_relProducto();
@@ -218,6 +254,10 @@ class Urgency extends CI_Controller
 // INSERT NEW URGENCY
    public function ajax_add_urgency_by_patient()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $this->Murgency->add_urgency();
       } else {
@@ -242,6 +282,10 @@ class Urgency extends CI_Controller
    }
    public function ajax_delete_file_by_id()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request() && !empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
          $ID_URGENCIA = $this->input->post('ID_URGENCIA');
          $ID_DOCUMENTO = $this->input->post('ID_DOCUMENTO');
@@ -262,6 +306,10 @@ class Urgency extends CI_Controller
    }
    public function ajax_subir_archivo()
    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
 
          $ID_URGENCIA = $_POST['ID_URGENCIA'];
@@ -374,6 +422,10 @@ class Urgency extends CI_Controller
   }
 
   public function change_tarifa_urgency() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
 
          $ficha = $this->input->post('ficha');
@@ -388,6 +440,10 @@ class Urgency extends CI_Controller
    }
 
    public function ajax_update_cantidad_producto() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
       if ($this->input->is_ajax_request()) {
          $id = $this->input->post('id');
          $producto_ficha = $this->Murgency->get_producto_ficha($id);
