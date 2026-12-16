@@ -111,6 +111,10 @@ class Config extends CI_Controller {
     }
 
     public function ajax_add_user() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $data['NOMBRE_USUARIO'] = $this->input->post("RG_NOMBRE_USUARIO");
@@ -142,6 +146,10 @@ class Config extends CI_Controller {
     }
 
     function ajax_disable_user() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $ID_USUARIO = $this->input->post('ID_USUARIO');
             $AFFECTED_ROWS = $this->mconfig->disable_user_on_db($ID_USUARIO);
@@ -178,6 +186,10 @@ class Config extends CI_Controller {
     }
 
     public function ajax_edit_user() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
 
@@ -227,6 +239,10 @@ class Config extends CI_Controller {
     }
 
     public function ajax_add_tarifa() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $tarifa = $this->input->post("RG_NOMBRE_TARIFA");
@@ -255,6 +271,10 @@ class Config extends CI_Controller {
     }
 
     public function ajax_edit_tarifa() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $id_tarifa = $this->input->post("RG_ID_TARIFA");
@@ -278,6 +298,10 @@ class Config extends CI_Controller {
     }
 
     function ajax_delete_tarifa() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $ID_TARIFA = $this->input->post('ID_TARIFA');
             $AFFECTED_ROWS = $this->mconfig->delete_tarifa_on_db($ID_TARIFA);
@@ -289,6 +313,10 @@ class Config extends CI_Controller {
 
     //Membresias
     public function ajax_add_membresia() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $membresia = $this->input->post("RG_NOMBRE_MEMBRESIA");
@@ -314,6 +342,10 @@ class Config extends CI_Controller {
     }
 
     public function ajax_edit_membresia() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $id_membresia = $this->input->post("RG_ID_MEMBRESIA");
@@ -342,6 +374,10 @@ class Config extends CI_Controller {
     }
 
     function ajax_delete_membresia() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $ID_MEMBRESIA = $this->input->post('ID_MEMBRESIA');
             $AFFECTED_ROWS = $this->mconfig->delete_membresia_on_db($ID_MEMBRESIA);
@@ -353,6 +389,10 @@ class Config extends CI_Controller {
 
     //Perfiles
     public function ajax_add_perfil() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $perfil = $this->input->post("RG_NOMBRE_PERFIL");
@@ -378,6 +418,10 @@ class Config extends CI_Controller {
     }
 
     public function ajax_edit_perfil() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $id_perfil = $this->input->post("RG_ID_PERFIL");
@@ -406,6 +450,10 @@ class Config extends CI_Controller {
     }
 
     function ajax_delete_perfil() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $ID_PERFIL = $this->input->post('ID_PERFIL');
             $AFFECTED_ROWS = $this->mconfig->delete_perfil_on_db($ID_PERFIL);
@@ -416,6 +464,10 @@ class Config extends CI_Controller {
     }
 
     public function ajax_add_house() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $casa = $this->input->post("RG_NOMBRE_CASA");
@@ -442,6 +494,10 @@ class Config extends CI_Controller {
     }
 
     public function ajax_edit_house() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             if (!empty($this->session->userdata('CAREYES_ID_USUARIO'))) {
                 $id_casa = $this->input->post("RG_ID_CASA");
@@ -462,6 +518,10 @@ class Config extends CI_Controller {
     }
 
     function ajax_delete_house() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            show_error('Método no permitido.', 405);
+            return;
+        }
         if ($this->input->is_ajax_request()) {
             $ID_CASA = $this->input->post('ID_CASA');
             $AFFECTED_ROWS = $this->mconfig->delete_casa_on_db($ID_CASA);
