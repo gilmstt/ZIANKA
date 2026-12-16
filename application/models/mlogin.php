@@ -31,6 +31,20 @@ class Mlogin extends CI_Model {
                 return array();
             }
 
+            // A valid password does not authorize a missing or disabled role.
+            $roleId = $rows[0]['ID_ROL'];
+            if ($roleId === null || !ctype_digit((string) $roleId) || (int) $roleId <= 0) {
+                return array();
+            }
+            $role = $this->db->select('ID_ROL')
+                ->from('rol')
+                ->where('ID_ROL', $roleId)
+                ->where('VIGENCIA_ROL', VIGENTE)
+                ->get();
+            if (!$role || $role->num_rows() !== 1) {
+                return array();
+            }
+
             unset($rows[0]['PASSWD_USUARIO']);
             return $rows;
         } catch (Exception $e) {
