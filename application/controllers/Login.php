@@ -45,6 +45,19 @@ class Login extends CI_Controller {
             if (!empty($this->input->post('USR_USUARIO')) && !empty($this->input->post('PSWD_USUARIO'))):
                 $data['USR_USUARIO'] = $this->input->post('USR_USUARIO');
                 $data['PSWD_USUARIO'] = $this->input->post('PSWD_USUARIO');
+                try {
+                    $this->load->library('zianka_login_limiter');
+                    $allowed = $this->zianka_login_limiter->reserve($_SERVER['REMOTE_ADDR'] ?? '');
+                } catch (Throwable $e) {
+                    log_message('error', 'Authentication limiter unavailable');
+                    show_error('Servicio de autenticación temporalmente no disponible.', 503);
+                    return;
+                }
+                if (!$allowed) {
+                    header('Retry-After: 60');
+                    show_error('Demasiados intentos. Intente nuevamente más tarde.', 429);
+                    return;
+                }
                 $result = $this->mlogin->login($data);
                 if (is_array($result) && count($result) === 1):
                     if (session_status() !== PHP_SESSION_ACTIVE ||
