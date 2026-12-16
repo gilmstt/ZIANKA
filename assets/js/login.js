@@ -26,17 +26,22 @@ $(document).ready(function () {
         $.ajax({
             url: raiz_url + "login/ajax_validate_user",
             type: 'POST',
-            data: 'USR_USUARIO=' + $('#RG_USERNAME_USUARIO').val()+
-                  '&PSWD_USUARIO=' + $('#RG_PASSWD_USUARIO').val(),  
+            data: {
+                USR_USUARIO: $('#RG_USERNAME_USUARIO').val(),
+                PSWD_USUARIO: $('#RG_PASSWD_USUARIO').val()
+            },
+            error: function () {
+                $('#messages').text('No fue posible iniciar sesión. Intente más tarde.');
+                $('#btnEntrar').html('Iniciar sesión');
+            },  
             success: function (data) {
-                console.log(data);
                 if (data == 'Ok') {
                     $("#loadercss").show()
                     const element =  document.querySelector('.wrap-login100')
                     element.classList.add('bounceOutUp','fastest')
                     
                     element.addEventListener('animationend', function() { 
-                        window.location.href = "Inicio/index";
+                        window.location.href = raiz_url + "Inicio/index";
                         $("#btnEntrar").hide();
                        
                     })
